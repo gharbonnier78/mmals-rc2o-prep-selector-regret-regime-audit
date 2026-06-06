@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+\title{MMALS RC2O-prep: Selector-Regret and Feature-Only Regime Audit}
+\author{MMALS Research Program}
+\date{2026-06-06}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report documents the transition from the RC2N threshold-controller family to the proposed RC2O regime-certified deployment controller for MMALS. The central result is a controlled negative finding: RC2N-d nearly closes the MNIST clean-regime no-repair gap, but false-releases no-repair on FashionMNIST seed 2. This indicates that regime detection and policy selection must be decoupled.
+\end{abstract}
+
+\section{Historical context}
+The path matters as much as the final score. RC1b established the guarded context-gap core. RC2M-alpha/beta made dynamic boundary diagnostics visible but unsafe alone. RC2N introduced safe regime-state deployment. RC2N-b/c explored clean release and no-repair release. RC2N-d relaxed no-repair release and produced the decisive controlled pair.
+
+\section{Controlled pair}
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Controller & FashionMNIST & MNIST & Interpretation\\
+\midrule
+RC2N-c & safe & too conservative & Good lock, insufficient release\\
+RC2N-d & false release on seed 2 & near no-repair oracle & Good release, insufficient lock\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Key specimens}
+\begin{center}
+\small
+\begin{tabular}{llllr}
+\toprule
+Specimen & Type & Feature-only regime & Selected & Regret\\
+\midrule
+MNIST seed 1 & false lock & CLEAN\_CONTEXT & guarded context-gap & 0.0035\\
+FashionMNIST seed 2 & false release & AMBIGUOUS\_CONTEXT & proto no-repair & 0.0395\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Figures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/selector_regret_by_seed.png}
+\caption{Selector regret by dataset and seed.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/specimen_regime_confidence.png}
+\caption{Feature-only regime confidence for key specimens.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/specimen_selected_vs_oracle.png}
+\caption{Selected policy score versus oracle best score for key specimens.}
+\end{figure}
+
+\section{RC2O architecture}
+RC2O separates regime estimation from policy selection:
+\begin{verbatim}
+Validation/audit-memory traces
+        |
+        v
+Feature-only regime estimator
+        |
+        v
+Regime confidence set
+        |
+        v
+Regime-conditional policy selector
+        |
+        v
+release / lock / fallback / abstain
+\end{verbatim}
+
+The key rule is that regime becomes a deployment constraint, not merely a soft feature in the release gate.
+
+\section{Conclusion}
+RC2O-prep closes the RC2N threshold-tuning chapter. The next scientific object is a feature-only regime estimator with regime-conditional and eventually conformal safe deployment semantics.
+\end{document}

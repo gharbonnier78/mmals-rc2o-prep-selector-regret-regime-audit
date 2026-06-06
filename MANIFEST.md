@@ -1,0 +1,25 @@
+# Package manifest
+
+- .gitignore
+- CITATION.cff
+- LICENSE
+- README.md
+- docs/12_year_old_story.md
+- docs/historical_lineage.md
+- evidence/csv/false_lock_false_release_table.csv
+- evidence/csv/feature_only_regime_audit.csv
+- evidence/csv/historical_lineage.csv
+- evidence/csv/regime_confusion_matrix.csv
+- evidence/csv/regime_feature_summary.csv
+- evidence/csv/seed_specimen_audit.csv
+- evidence/csv/selector_regret_audit.csv
+- evidence/execution/MMALS_RC2O_prep_execution_notebook_export.pdf
+- notebooks/MMALS_RC2O_prep_Selector_Regret_Feature_Only_Regime_Audit.ipynb
+- paper/PDF_RENDER_CHECK.txt
+- paper/RC2O_prep_publication_report.md
+- paper/RC2O_prep_publication_report.pdf
+- paper/figures/selector_regret_by_seed.png
+- paper/figures/specimen_regime_confidence.png
+- paper/figures/specimen_selected_vs_oracle.png
+- paper/latex/rc2o_prep_publication_report.tex
+- src/rc2o_prep_audit.py
