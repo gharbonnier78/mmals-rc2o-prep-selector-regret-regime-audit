@@ -4,6 +4,12 @@ Date: 2026-06-06
 
 This package publishes the RC2O-prep audit that closes the RC2N threshold-controller chapter and prepares the RC2O regime-certified deployment branch.
 
+<p align="center">
+  <a href="./paper/RC2O_prep_publication_report.md">
+    <img src="https://img.shields.io/badge/Open-Article-0B5FFF?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Open MD">
+  </a>
+</p>
+
 ## Core finding
 
 RC2N-d produced a controlled negative result:
